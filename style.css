@@ -1,0 +1,286 @@
+/* =========================
+   RESET & BASE
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f6f8;
+    color: #222;
+    overflow-x: hidden;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 75vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("images/hero.jpg") center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+    color:#222;
+
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    font-weight: 800;
+}
+
+.hero-content p {
+    font-size: 18px;
+    opacity: 0.95;
+}
+
+/* =========================
+   SEARCH MODE BUTTONS
+========================= */
+.search-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.search-buttons button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: none;
+    background: #e5e7eb;
+    color: #222;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-buttons button.active {
+    background: #22c55e;
+    color: black;
+}
+
+/* =========================
+   SEARCH BAR (BIG & STABLE)
+========================= */
+.search-bar {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+
+    position: relative;
+    z-index: 10;
+}
+
+.input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 14px 22px;
+    border-radius: 999px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+}
+
+.search-bar input:focus {
+    box-shadow: 0 0 0 3px rgba(34,197,94,0.35);
+}
+
+.search-bar button {
+    padding: 14px 26px;
+    border-radius: 999px;
+    border: none;
+    background: #22c55e;
+    color: black;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+/* =========================
+   AUTOCOMPLETE (CLICK FIX)
+========================= */
+.suggestions {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    width: 100%;
+    max-height: 220px;
+    overflow-y: auto;
+
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+
+    z-index: 99999;
+    display: none;
+}
+
+.suggestions.active {
+    display: block;
+}
+
+/* THIS IS THE KEY FIX */
+.suggestion {
+    color: black;
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.suggestion:hover {
+    background: #f3f4f6;
+}
+
+/* =========================
+   INGREDIENT TAGS
+========================= */
+.ingredients {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    position: relative;
+    z-index: 5;
+}
+
+.ingredient-tag {
+    display: inline-flex;
+    align-items: center;
+    background: white;
+    color: #222;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.ingredient-tag span {
+    margin-left: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* =========================
+   HINT TEXT
+========================= */
+.hint {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =========================
+   RECIPES SECTION
+========================= */
+.recipes-section {
+    max-width: 1300px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.recipes-section h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   RECIPE GRID (4 PER ROW)
+========================= */
+.recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+/* =========================
+   RECIPE CARD
+========================= */
+.recipe-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.recipe-card:hover {
+    transform: translateY(-6px);
+}
+
+.recipe-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.recipe-card h3 {
+    padding: 12px;
+    font-size: 16px;
+    text-align: center;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1100px) {
+    .recipes-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 850px) {
+    .recipes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 550px) {
+    .recipes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-bar {
+        flex-direction: column;
+    }
+
+    .search-bar button {
+        width: 100%;
+    }
+}
+.hero-content .suggestions div {
+    color: black !important;
+}
+
